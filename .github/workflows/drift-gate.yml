@@ -12,8 +12,8 @@ permissions:
 
 env:
   DRIFT_REPO: rad-ox/drift
-  DRIFT_VERSION: '0.11.0'
-  DRIFT_TAG: 'v0.11.0'
+  DRIFT_VERSION: '0.13.4'
+  DRIFT_TAG: 'v0.13.4'
 
 jobs:
   native-tests:
@@ -26,7 +26,7 @@ jobs:
       - name: Setup Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install DRIFT Free v0.11.0 CLI for contract view resolution (SHA256 verified)
+      - name: Install DRIFT Free v0.13.4 CLI for contract view resolution (SHA256 verified)
         run: |
           mkdir -p "$RUNNER_TEMP/drift-release"
           cd "$RUNNER_TEMP/drift-release"
@@ -48,7 +48,7 @@ jobs:
             cargo test --test drift_json
 
   drift-gate:
-    name: DRIFT v0.11.0 Gate + Independent MIT Verifier
+    name: DRIFT v0.13.4 Gate + Independent MIT Verifier
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -62,7 +62,7 @@ jobs:
         with:
           python-version: '3.14'
 
-      - name: Install DRIFT Free v0.11.0 + Independent MIT Verifier (SHA256 verified)
+      - name: Install DRIFT Free v0.13.4 + Independent MIT Verifier (SHA256 verified)
         run: |
           mkdir -p "$RUNNER_TEMP/drift-release"
           cd "$RUNNER_TEMP/drift-release"
@@ -80,7 +80,7 @@ jobs:
           drift --version
           python3 "$HOME/.local/share/drift/verifier/drift_verify.py" --self-test
 
-      - name: Run DRIFT v0.11.0 gate and verify exact MIT verifier parity
+      - name: Run DRIFT v0.13.4 gate and verify exact MIT verifier parity
         run: |
           rm -rf .drift-work/events .drift-work/gate.json .drift-work/verifier.json .drift-work/run.txt
           mkdir -p .drift-work
